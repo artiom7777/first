@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CatWorld — всё о породах кошек, уходе и интересных фактах">
+  <title>CatWorld — Мир кошек</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo">
+        <span class="nav__logo-icon">🐱</span>
+        <span class="nav__logo-text">CatWorld</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="nav__link active">Главная</a></li>
+        <li><a href="#breeds" class="nav__link">Породы</a></li>
+        <li><a href="#care" class="nav__link">Уход</a></li>
+        <li><a href="#facts" class="nav__link">Факты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero__bg"></div>
+      <div class="hero__content container">
+        <p class="hero__badge">Добро пожаловать в мир кошек</p>
+        <h1 class="hero__title">Откройте удивительный<br><span>мир кошек</span></h1>
+        <p class="hero__description">
+          Узнайте о породах, научитесь правильному уходу и откройте для себя
+          удивительные факты о наших пушистых друзьях.
+        </p>
+        <div class="hero__actions">
+          <a href="#breeds" class="btn btn--primary">Смотреть породы</a>
+          <a href="#facts" class="btn btn--outline">Интересные факты</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-number">70+</span>
+            <span class="hero__stat-label">пород</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">600 млн</span>
+            <span class="hero__stat-label">домашних кошек</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">9500</span>
+            <span class="hero__stat-label">лет рядом с нами</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll">
+        <span>Листайте вниз</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="section breeds" id="breeds">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Коллекция</span>
+          <h2 class="section__title">Породы кошек</h2>
+          <p class="section__subtitle">
+            Каждая порода уникальна — от спокойных персидских красавиц до энергичных бенгальских охотников.
+          </p>
+        </div>
+
+        <div class="search">
+          <div class="search__wrapper">
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="search"
+              class="search__input"
+              id="breedSearch"
+              placeholder="Поиск породы по названию или характеру..."
+              autocomplete="off"
+            >
+            <button class="search__clear" id="searchClear" aria-label="Очистить поиск" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <p class="search__result" id="searchResult"></p>
+        </div>
+
+        <div class="breeds__grid" id="breedsGrid">
+          <article class="breed-card" data-name="британская короткошёрстная" data-tags="спокойная пушистая семейная">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&h=400&fit=crop" alt="Британская короткошёрстная" loading="lazy">
+              <span class="breed-card__badge">Популярная</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Британская короткошёрстная</h3>
+              <p class="breed-card__origin">Великобритания</p>
+              <p class="breed-card__desc">Спокойная и независимая порода с плотной шерстью и округлыми щёчками. Идеальна для семьи.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Спокойная</span>
+                <span class="tag">Пушистая</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="мейн-кун" data-tags="крупная дружелюбная активная">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=600&h=400&fit=crop" alt="Мейн-кун" loading="lazy">
+              <span class="breed-card__badge">Крупная</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Мейн-кун</h3>
+              <p class="breed-card__origin">США</p>
+              <p class="breed-card__desc">Одна из крупнейших домашних пород. Умная, общительная и очень дружелюбная к детям.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Крупная</span>
+                <span class="tag">Дружелюбная</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="сиамская" data-tags="активная говорливая умная">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=600&h=400&fit=crop" alt="Сиамская" loading="lazy">
+              <span class="breed-card__badge">Говорливая</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Сиамская</h3>
+              <p class="breed-card__origin">Таиланд</p>
+              <p class="breed-card__desc">Элегантная порода с голубыми глазами. Очень привязана к хозяину и любит «разговаривать».</p>
+              <div class="breed-card__tags">
+                <span class="tag">Активная</span>
+                <span class="tag">Умная</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="персидская" data-tags="спокойная пушистая домашняя">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=600&h=400&fit=crop" alt="Персидская" loading="lazy">
+              <span class="breed-card__badge">Роскошная</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Персидская</h3>
+              <p class="breed-card__origin">Иран</p>
+              <p class="breed-card__desc">Королева среди кошек с длинной шерстью. Спокойный характер и любовь к домашнему уюту.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Спокойная</span>
+                <span class="tag">Пушистая</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="бенгальская" data-tags="активная игривая экзотическая">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&h=400&fit=crop" alt="Бенгальская" loading="lazy">
+              <span class="breed-card__badge">Экзотическая</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Бенгальская</h3>
+              <p class="breed-card__origin">США</p>
+              <p class="breed-card__desc">Миниатюрная леопардовая красота. Очень энергичная, любит прыгать и играть в воду.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Активная</span>
+                <span class="tag">Игривая</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="шотландская вислоухая" data-tags="спокойная миловидная семейная">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=600&h=400&fit=crop" alt="Шотландская вислоухая" loading="lazy">
+              <span class="breed-card__badge">Милая</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Шотландская вислоухая</h3>
+              <p class="breed-card__origin">Шотландия</p>
+              <p class="breed-card__desc">Узнаваемые загнутые ушки и круглые глаза. Спокойная, ласковая и терпеливая порода.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Спокойная</span>
+                <span class="tag">Семейная</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="рэгдолл" data-tags="спокойная ласковая крупная">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&h=400&fit=crop" alt="Рэгдолл" loading="lazy">
+              <span class="breed-card__badge">Ласковая</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Рэгдолл</h3>
+              <p class="breed-card__origin">США</p>
+              <p class="breed-card__desc">Получила имя за способность расслабляться на руках. Невероятно нежная и преданная порода.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Ласковая</span>
+                <span class="tag">Крупная</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="breed-card" data-name="сфинкс" data-tags="экзотическая активная уникальная">
+            <div class="breed-card__image">
+              <img src="https://images.unsplash.com/photo-1560114928-40f1f1eb26a0?w=600&h=400&fit=crop" alt="Сфинкс" loading="lazy">
+              <span class="breed-card__badge">Уникальная</span>
+            </div>
+            <div class="breed-card__body">
+              <h3 class="breed-card__title">Сфинкс</h3>
+              <p class="breed-card__origin">Канада</p>
+              <p class="breed-card__desc">Безволосая порода с тёплой кожей. Очень общительная, любит контакт и тепло.</p>
+              <div class="breed-card__tags">
+                <span class="tag">Экзотическая</span>
+                <span class="tag">Уникальная</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="breeds__empty" id="breedsEmpty" hidden>
+          <div class="breeds__empty-icon">🔍</div>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуйте изменить запрос или очистить поиск</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section care" id="care">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Забота</span>
+          <h2 class="section__title">Уход за кошками</h2>
+          <p class="section__subtitle">
+            Правильный уход — залог здоровья и долгой счастливой жизни вашего питомца.
+          </p>
+        </div>
+
+        <div class="care__grid">
+          <article class="care-card">
+            <div class="care-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h3 class="care-card__title">Питание</h3>
+            <p class="care-card__text">
+              Кормите качественным кормом 2 раза в день. Обеспечьте постоянный доступ к свежей воде.
+              Избегайте шоколада, лука и винограда — они токсичны для кошек.
+            </p>
+            <ul class="care-card__list">
+              <li>Сбалансированный белок</li>
+              <li>Контроль порций</li>
+              <li>Отдельная миска для воды</li>
+            </ul>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3 class="care-card__title">Гигиена</h3>
+            <p class="care-card__text">
+              Регулярно чистите лоток, расчёсывайте шерсть и следите за состоянием зубов.
+              Длинношёрстным породам требуется ежедневное расчёсывание.
+            </p>
+            <ul class="care-card__list">
+              <li>Чистка лотка ежедневно</li>
+              <li>Расчёсывание 2–3 раза в неделю</li>
+              <li>Стрижка когтей раз в месяц</li>
+            </ul>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+              </svg>
+            </div>
+            <h3 class="care-card__title">Здоровье</h3>
+            <p class="care-card__text">
+              Посещайте ветеринара минимум раз в год. Следите за вакцинацией,
+              обработкой от паразитов и своевременной стерилизацией.
+            </p>
+            <ul class="care-card__list">
+              <li>Ежегодный осмотр</li>
+              <li>Вакцинация по графику</li>
+              <li>Обработка от блох</li>
+            </ul>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <h3 class="care-card__title">Игра и активность</h3>
+            <p class="care-card__text">
+              Кошки нуждаются в умственной и физической стимуляции. Играйте 15–20 минут в день,
+              обеспечьте когтеточку и места для наблюдения.
+            </p>
+            <ul class="care-card__list">
+              <li>Интерактивные игрушки</li>
+              <li>Когтеточка и полки</li>
+              <li>Ежедневные игровые сессии</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section facts" id="facts">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Удивительное</span>
+          <h2 class="section__title">Интересные факты</h2>
+          <p class="section__subtitle">
+            Кошки — одни из самых загадочных и удивительных существ на планете.
+          </p>
+        </div>
+
+        <div class="facts__grid">
+          <article class="fact-card">
+            <div class="fact-card__number">01</div>
+            <h3 class="fact-card__title">230 костей</h3>
+            <p class="fact-card__text">
+              У кошек на 24 кости больше, чем у человека. Гибкий позвоночник позволяет
+              им пролезать в узкие пространства и приземляться на лапы.
+            </p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-card__number">02</div>
+            <h3 class="fact-card__title">100+ звуков</h3>
+            <p class="fact-card__text">
+              Кошки издают более ста различных звуков, тогда как собаки — около десяти.
+              Мурчание, мяуканье и шипение — лишь часть их богатого «словаря».
+            </p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-card__number">03</div>
+            <h3 class="fact-card__title">Суперчувствительные усы</h3>
+            <p class="fact-card__text">
+              Усы кошки настолько чувствительны, что могут уловить малейшее изменение
+              воздушных потоков. Это помогает им охотиться в темноте.
+            </p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-card__number">04</div>
+            <h3 class="fact-card__title">16 часов сна</h3>
+            <p class="fact-card__text">
+              Взрослая кошка спит в среднем 13–16 часов в сутки. Это наследие
+              диких предков, которым нужно было экономить энергию для охоты.
+            </p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-card__number">05</div>
+            <h3 class="fact-card__title">Уникальный нос</h3>
+            <p class="fact-card__text">
+              Отпечаток носа каждой кошки уникален, как отпечаток пальца у человека.
+              Ни у одной кошки в мире нет одинакового рисунка на носу.
+            </p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-card__number">06</div>
+            <h3 class="fact-card__title">Скорость до 48 км/ч</h3>
+            <p class="fact-card__text">
+              Домашняя кошка может разогнаться до 48 км/ч на коротких дистанциях.
+              Для сравнения: Usain Bolt бежал со скоростью около 44 км/ч.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">🐱 CatWorld</span>
+        <p class="footer__text">Создано с любовью к кошкам</p>
+      </div>
+      <nav class="footer__nav">
+        <a href="#home">Главная</a>
+        <a href="#breeds">Породы</a>
+        <a href="#care">Уход</a>
+        <a href="#facts">Факты</a>
+      </nav>
+      <p class="footer__copy">&copy; 2026 CatWorld. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
